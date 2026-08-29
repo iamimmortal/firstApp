@@ -1,0 +1,8 @@
+---
+applications:
+  - name: firstApp
+    memory: 256M
+    disk_quota: 512M
+    random-route: true
+    buildpacks:
+      - nodejs_buildpack
