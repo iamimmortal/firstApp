@@ -23,9 +23,9 @@ try {
 const getAbapCredentials = () => {
     if (abapCredentials?.uaa) return abapCredentials.uaa;
 
-    const clientid = process.env.ABAP_CLIENT_ID || process.env.CLIENTID || 'sb-17a98f52-e0e5-4046-95bd-d80bfb16522b!b131677|abap-trial-service-broker!b18767';
-    const clientsecret = process.env.ABAP_CLIENT_SECRET || process.env.CLIENTSECRET || '7e34043d-e55d-4249-8810-0ffdf43aaa48$XzoDTu-5JW2H7RSFVGBJQRiwnO3F1MsZc00HjmSkMdY=';
-    const url = process.env.ABAP_URL || process.env.UAA_URL || process.env.XS_UAA_URL || 'https://a396c05d-a792-494b-a9f2-5b3f674def78.abap.ap21.hana.ondemand.com';
+    const clientid = process.env.ABAP_CLIENT_ID || process.env.CLIENTID;
+    const clientsecret = process.env.ABAP_CLIENT_SECRET || process.env.CLIENTSECRET;
+    const url = process.env.ABAP_URL || process.env.UAA_URL || process.env.XS_UAA_URL;
 
     if (clientid && clientsecret && url) {
         return { clientid, clientsecret, url };
@@ -36,8 +36,8 @@ const getAbapCredentials = () => {
 
 // Email helpers - Mailgun configuration
 const getMailgunConfig = () => {
-    const domain = process.env.MAILGUN_DOMAIN || 'sandboxc52bedd20ab44fc29e9702701620508f.mailgun.org';
-    const apiKey = process.env.API_KEY || 'b2bfb0192041d5fe117077e5e27e20cd-11c539c0-dd4a8dec';
+    const domain = process.env.MAILGUN_DOMAIN ;
+    const apiKey = process.env.API_KEY;
     if (!domain || !apiKey) throw new Error('Missing email config: set MAILGUN_DOMAIN and API_KEY');
     return { domain, apiKey };
 };
