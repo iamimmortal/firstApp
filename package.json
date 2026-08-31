@@ -15,5 +15,8 @@
     "client-oauth2": "^4.3.3",
     "express": "^5.2.1",
     "request-promise": "^4.2.6"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9"
   }
 }
