@@ -4,27 +4,25 @@ version: 1.0.10
 description: "NodeJs app hosted on cloud foundry"
 parameters:
   enable-parallel-deployments: true
+
+# 1. Removed the "npx cds build" command that was crashing your build
 build-parameters:
-  before-all:
-    - builder: custom
-      commands:
-        - npm ci
-        - npx cds build --production
+  before-all: []
+
 modules:
   - name: firstapp-srv
     type: nodejs
-    path: gen/srv
+    # 2. Changed path from 'gen/srv' to '.' so it packages your root Node.js project
+    path: .
     parameters:
       instances: 1
       buildpack: nodejs_buildpack
     build-parameters:
       builder: npm-ci
     provides:
-      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+      - name: srv-api 
         properties:
           srv-url: ${default-url}
-    requires:
-      []
+    requires: []
 
-resources:
-  []
+resources: []
